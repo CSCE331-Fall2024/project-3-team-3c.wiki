@@ -1,6 +1,3 @@
-Sure, here's a documentation for the `MenuItem` component in your React project:
-
----
 
 ## `MenuItem` Component
 
