@@ -1,6 +1,3 @@
-Cashier
-
-
 ### Documentation for `CurrentItemDisplay` Component
 
 #### Overview
