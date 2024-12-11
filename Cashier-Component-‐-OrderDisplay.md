@@ -1,5 +1,3 @@
-Sure, here's the documentation for the `OrderDisplay` component without the source code:
-
 ---
 
 ## `OrderDisplay` Component
