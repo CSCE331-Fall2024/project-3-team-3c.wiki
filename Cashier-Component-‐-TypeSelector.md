@@ -1,4 +1,3 @@
-Here's the documentation for the `TypeSelector` component in your React project:
 
 ---
 
