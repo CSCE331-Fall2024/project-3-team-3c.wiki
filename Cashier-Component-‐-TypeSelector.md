@@ -1,4 +1,5 @@
-
+### Directory is app/Cashier/components
+---
 ## `TypeSelector` Component
 
 The `TypeSelector` component is a UI element that allows users to select a type of item from a predefined list. It is built using React and Chakra UI for styling.
