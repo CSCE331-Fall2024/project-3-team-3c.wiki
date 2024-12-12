@@ -1,7 +1,7 @@
 ### Directory is app/Customer/Cart
 ---
 
-## `CartPage` Component
+## `Cart Page` Component
 
 The `CartPage` component is used to display the user's cart, allow adjustments to quantities, remove items, and place an order. This component is built using React and Chakra UI, and it interacts with a Redux store to manage cart state.
 
