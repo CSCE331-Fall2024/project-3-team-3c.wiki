@@ -557,35 +557,161 @@ The Menu Item Prices module provides RESTful API endpoints for managing and retr
 
 - Consider adding authentication and authorization
 -----
-## Order Items
+## Order Items Module
 
 ### Overview
-This module provides functionalities related to managing order items within a system, likely connected to an order management system. It utilizes Flask Blueprints for modularity and connects to a database through a connection established elsewhere (presumably in connection.py).
+The Order Items module provides helper functions for adding order items to the `order_items` table. It uses a Flask Blueprint for routing and connects to a database to insert order item data.
 
-##Function:
+### Dependencies
+- Flask
+- Database connection
 
-add_order_item(order_id, employee_id, price, order_date):
-Purpose: Adds a new entry to the order_items table in the database.
-Parameters:
-order_id: (integer) The unique identifier for the order this item belongs to.
-employee_id: (integer) The unique identifier for the employee who added the item.
-price: (float) The price of the individual item.
-order_date: (string) The date and time the order was placed (likely in a format compatible with the database).
-Returns:
-On success: (integer) The newly created order item's unique identifier.
-On failure: (string) An error message indicating the issue during database interaction.
-Dependencies:
+### Endpoints
 
-Flask Blueprint: Used for modularizing the functionality within the Flask application.
-connection.py: Assumed to provide a connection object to interact with the database.
-Error Handling:
+This module doesn't expose any RESTful API endpoints directly, but it defines a helper function `add_order_item` for inserting data into the database.
 
-The add_order_item function includes basic error handling using a try-except block. In case of any exception during database interaction, it returns an error message along with the raised exception details.
+### Helper Function
 
-Additional Notes:
+### 1. Add Order Item
+- **Function Name:** `add_order_item`
+- **Description:** Adds an item to the `order_items` table.
+- **Parameters:**
+  - `order_id`: The ID of the order.
+  - `employee_id`: The ID of the employee who placed the order.
+  - `price`: The price of the menu item ordered.
+  - `order_date`: The date when the order was placed.
+- **Return Value:**
+  - **Success:** The ID of the inserted order item.
+  - **Error:** Returns a string with the error message if an error occurs during the database operation.
+- **Error Handling:**
+  - Catches and logs exceptions during the database operation.
+  - Returns an error message with details if the insertion fails.
 
-A debugging print statement (print("running order_items.py")) is included, likely for development purposes. It's recommended to remove this in production environments.
-Further Considerations:
+---
+## Order Sub Items Module
 
-The provided code snippet doesn't show how potential data validation is handled before insertion. It's essential to ensure data integrity by validating input parameters before using them in database queries.
-Transaction management might be necessary depending on the broader system logic to ensure data consistency across multiple tables during order creation.
+### Overview
+The Order Sub Items module provides a helper function for adding sub-items to the `order_sub_items` table. It uses a Flask Blueprint for routing and connects to a database to insert order sub-item data.
+
+### Dependencies
+- Flask
+- Database connection
+
+### Endpoints
+
+This module doesn't expose any RESTful API endpoints directly, but it defines a helper function `add_order_sub_item` for inserting data into the database.
+
+### Helper Function
+
+### 1. Add Order Sub Item
+- **Function Name:** `add_order_sub_item`
+- **Description:** Adds a sub-item to the `order_sub_items` table.
+- **Parameters:**
+  - `order_item_id`: The ID of the order item.
+  - `order_id`: The ID of the order.
+  - `item_id`: The ID of the individual item.
+  - `employee_id`: The ID of the employee who placed the sub-item.
+  - `order_date`: The date when the sub-item was placed.
+- **Return Value:**
+  - **Success:** Returns `True` if the sub-item was added successfully.
+  - **Error:** Returns `False` if the insertion fails.
+- **Error Handling:**
+  - Catches and logs exceptions during the database operation.
+  - Returns an error message with details if the insertion fails.
+---
+## Order
+
+### Overview
+The Menu Order API module provides a RESTful API endpoint for placing orders, which includes populating multiple tables such as orders, order-items, and order-sub-items. It supports both customer and employee orders and handles various validations and database operations.
+
+### Dependencies
+- Flask
+- Database connection
+
+### Endpoints
+
+### 1. Place Order
+- **URL:** `/place-order`
+- **Method:** `POST`
+- **Description:** Places an order, adding the order to the `orders`, `order-items`, and `order_sub_items` tables.
+- **Request Body:**
+  - `employee_name`: Optional - The name of the employee placing the order.
+  - `customer_name`: Required - The name of the customer placing the order.
+  - `total_price`: Required - The total price of the order.
+  - `prices`: Required - An array of prices for each item in the order.
+  - `sub_items`: Required - A 2D array representing all items and their sub-items.
+
+- **Validations:**
+  - `employee_name`: Optional but must be a string if provided.
+  - `customer_name`: Required and must be a string.
+  - `total_price`: Required and must be a float or integer.
+  - `prices`: Required and must be a list of decimals.
+  - `sub_items`: Required and must be a 2D array of strings.
+
+- **Response:**
+  - **Success (200):** Returns a status of "successful".
+  - **Error (400):** Returns a status of "error" with a message explaining the issue.
+  - **Error (500):** Returns a status of "error" with a message describing the server issue.
+
+- **Error Codes:**
+  - `400`: Bad request (e.g., missing or invalid parameters).
+  - `500`: Internal server error.
+
+### Error Handling
+- Comprehensive error handling for database operations, with specific error messages.
+- Detailed error responses returned as status and message.
+- Errors are logged to the console for debugging purposes.
+----
+## Reports API
+
+### Overview
+The Reports API provides various endpoints for generating sales and usage reports, offering insights into sales by hour, day, product usage, and other statistics.
+
+### Endpoints
+
+### 1. X Report
+- **URL:** `/x-report`
+- **Method:** `GET`
+- **Description:** Provides sales per hour for the current day of operation, with data aggregated for each hour from 10 AM to 7 PM.
+- **Response:**
+  - Returns a JSON object mapping each hour to the total sales performed during that hour.
+  
+### 2. Z Report
+- **URL:** `/z-report`
+- **Method:** `GET`
+- **Description:** Generates a report of the total sales in dollars for the current day.
+- **Response:**
+  - Returns the total sales value in dollars for the current day.
+
+### 3. Sales Report
+- **URL:** `/sales-report`
+- **Method:** `GET`
+- **Description:** Generates a report of all items and their sales within a given start and end date.
+- **Parameters:**
+  - `start_date`: Required (format: `YYYY-MM-DD`).
+  - `end_date`: Required (format: `YYYY-MM-DD`).
+- **Response:**
+  - Returns a list of items and their respective total sales during the given date range.
+
+### 4. Insights Report
+- **URL:** `/insights-report`
+- **Method:** `GET`
+- **Description:** Generates a report of key insights for a particular month.
+- **Parameters:**
+  - `month`: Required. Can be a string (e.g., "January", "February") or an integer (e.g., 1 for January, 2 for February).
+- **Response:**
+  - Returns insights including the top and worst selling day, total sales for those days, the top selling item for the month, and total sales for the month.
+
+### 5. Product Usage Map
+- **URL:** `/product-usage-map`
+- **Method:** `GET`
+- **Description:** Outputs a map of all ingredients and their usage within a given time period.
+- **Parameters:**
+  - `start_date`: Required (format: `YYYY-MM-DD`).
+  - `end_date`: Required (format: `YYYY-MM-DD`).
+- **Response:**
+  - Returns a map of ingredients and their respective usage quantities during the given date range.
+  
+### Error Handling
+- **400**: Bad request (e.g., missing or invalid parameters).
+- **500**: Internal server error.
