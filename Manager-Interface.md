@@ -1,4 +1,4 @@
-# Panda Express Manager Interface Documentation
+# Manager Interface
 
 This wiki provides documentation for the Panda Express Manager Interface. Here you can find information about the different functionalities and how to use them.
 
