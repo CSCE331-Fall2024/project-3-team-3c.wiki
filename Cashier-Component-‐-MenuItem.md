@@ -1,4 +1,5 @@
-
+### Directory is app/Cashier/components
+--
 ## `MenuItem` Component
 
 The `MenuItem` component is a reusable UI element designed to display a menu item with a button that can be clicked to add the item to an order. It's built using React and Chakra UI for styling.
