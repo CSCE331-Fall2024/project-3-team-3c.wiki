@@ -1,4 +1,5 @@
-
+### Directory is app/Cashier/components
+---
 ## `OrderDisplay` Component
 
 The `OrderDisplay` component is used to display a list of ordered items, calculate the total cost, and allow users to remove items from the order. It is built using React and Chakra UI for styling.
