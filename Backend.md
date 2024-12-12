@@ -25,13 +25,12 @@ project-3-team-3c/
 ```
 
 ## auth
-# Authentication Module
 
-## Overview
+### Overview
 
 This module provides an authentication endpoint for retrieving user access levels using JSON Web Tokens (JWT) from Google OAuth.
 
-## Endpoint: `/get-scope`
+### Endpoint: `/get-scope`
 
 ### Method
 `GET`
@@ -70,7 +69,7 @@ GET /get-scope?token=<google_oauth_jwt_token>
 "E"
 ```
 
-## Dependencies
+### Dependencies
 - Flask
 - PyJWT
 - Database connection
