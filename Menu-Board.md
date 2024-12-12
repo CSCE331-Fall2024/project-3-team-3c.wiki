@@ -1,16 +1,18 @@
-### Component: `MenuBoard` - `client/app/MenuBoard/page.tsx`
-* **Purpose:** Display all menu items, combo options, and prices.
-* **Logic:**
+# Component: `MenuBoard`
+`client/app/MenuBoard/page.tsx`
+## Purpose
+Display all menu items, combo options, and prices.
+## Logic
   * Fetches menu items using `/items/get-all-items` API endpoint.
   * Fetches menu combo options/prices using `/menu-item-prices/get-menu-items` API endpoint.
   * Updates page with most current menu items and combos.
-* **State Variables:**
+## State Variables
   * `entrees`: List of entrees fetched from the backend
   * `sides`: List of sides fetched from the backend
   * `appetizers`: List of appetizers fetched from the backend
   * `combos`: List of combos fetched from the backend
 
-* **Function: `useEffect`**
+## Function: `useEffect`
   * **Purpose:** Fetch menu item data and combo data from the backend on component load
   * **Logic:**
     1. Send `GET` request to `/items/get-all-items`
