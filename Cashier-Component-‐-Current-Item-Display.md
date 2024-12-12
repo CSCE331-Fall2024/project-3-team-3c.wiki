@@ -1,3 +1,5 @@
+### Directory is app/Cashier/components
+---
 ### Documentation for `CurrentItemDisplay` Component
 
 #### Overview
