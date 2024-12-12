@@ -1,6 +1,6 @@
 ### Directory is app/Cashier/page.tsx
 ---
-## `Page` Component
+## `Cashier Page` Component
 
 The `Page` component is a comprehensive order management interface that allows users to select menu items, add them to an order, assign the order to an employee, and submit the order. This component is built using React and Chakra UI, and it interacts with a backend API to fetch data and place orders.
 
