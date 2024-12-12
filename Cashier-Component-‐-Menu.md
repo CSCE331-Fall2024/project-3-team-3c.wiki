@@ -1,4 +1,6 @@
-### Documentation for `Menu` Component
+### Directory is app/Cashier/components
+---
+## Documentation for `Menu` Component
 
 #### Overview
 
