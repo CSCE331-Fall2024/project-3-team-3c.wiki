@@ -73,3 +73,78 @@ GET /get-scope?token=<google_oauth_jwt_token>
 - Flask
 - PyJWT
 - Database connection
+-----
+## employees
+
+## Overview
+
+This module provides RESTful API endpoints for managing employee records, including retrieving, updating, creating, and deactivating employees.
+
+### Endpoints
+
+### 1. Get Employees
+- **URL:** `/get-employees`
+- **Method:** `GET`
+- **Description:** Retrieves all active employees from the database
+- **Response:**
+  - **Success (200):** JSON array of employees
+  - Each employee includes:
+    - `employee_name`
+    - `hourly_salary`
+    - `active_employee`
+- **Note:** Excludes 'CUSTOMER_KIOSK' entry
+
+### 2. Update Employee Salary
+- **URL:** `/update-employees`
+- **Method:** `PUT`
+- **Request Body:**
+  ```json
+  {
+    "employee_name": "string",
+    "hourly_salary": "number"
+  }
+  ```
+- **Responses:**
+  - **Success (200):** Salary updated
+  - **Error (400):** Missing required parameters
+  - **Error (404):** Employee not found
+
+### 3. Create Employee
+- **URL:** `/create-employees`
+- **Method:** `POST`
+- **Request Body:**
+  ```json
+  {
+    "employee_name": "string",
+    "hourly_salary": "number"
+  }
+  ```
+- **Responses:**
+  - **Success (200):** Employee created
+  - **Error (400):** Missing required parameters
+  - **Error (404):** Creation error
+
+### 4. Deactivate Employee
+- **URL:** `/fire-employees`
+- **Method:** `PUT`
+- **Request Body:**
+  ```json
+  {
+    "employee_name": "string"
+  }
+  ```
+- **Responses:**
+  - **Success (200):** Employee deactivated
+  - **Error (400):** 
+    - No employee name provided
+    - Attempt to deactivate 'CUSTOMER_KIOSK'
+  - **Error (404):** Employee not found
+
+### Dependencies
+- Flask
+- Database connection
+
+### Error Handling
+All endpoints return JSON error responses with:
+- `status`: "error"
+- `message`: Detailed error description
