@@ -1,4 +1,4 @@
-Here's the documentation for the `CustomerPage` component in your React project:
+### Directory is client/app/Customer/page.tsx
 
 ---
 
