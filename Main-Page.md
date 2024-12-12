@@ -30,3 +30,23 @@ Display the landing page with dynamic weather based on current location.
   2. Wait until `location` state is updated, then call second `useEffect` hook
   3. Call `openWeather.getCurrentWeatherByGeoCoordinates`
   4. Update `weather` state with response data
+
+#### Navigation Items
+The `navItems` array defines the navigation options available on the `HomePage`. Each item in the array includes a `title` and a corresponding `path` which represents the route to navigate to.
+
+```javascript
+const navItems = [
+  { title: "Cashier", path: "/CashierSignIn" },
+  { title: "Customer", path: "/Customer" },
+  { title: "Manager", path: "/ManagerSignIn" },
+  { title: "Menu Board", path: "/MenuBoard" },
+];
+```
+
+#### Routing Logic
+- **useRouter**: The `useRouter` hook from Next.js is used to handle routing within the application.
+- **router.push**: The `router.push` method is used to programmatically navigate to a different route when a navigation item is clicked.
+
+
+This documentation provides an overview of the `HomePage` component's purpose, state management, functions, example usage, functionality, styling, and components. If you need any further details or adjustments, feel free to ask!
+
