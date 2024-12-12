@@ -23,3 +23,54 @@ project-3-team-3c/
 ├── .env                     # Environment variables  
 └── app.py                # Entry point to run the app  
 ```
+
+## auth
+# Authentication Module
+
+## Overview
+
+This module provides an authentication endpoint for retrieving user access levels using JSON Web Tokens (JWT) from Google OAuth.
+
+## Endpoint: `/get-scope`
+
+### Method
+`GET`
+
+### Parameters
+
+| Parameter | Type   | Required | Description                                     |
+|-----------|--------|----------|-------------------------------------------------|
+| `token`   | string | Yes      | JWT token obtained from Google OAuth            |
+
+### Access Levels
+
+- `E`: Employee
+- `M`: Manager
+- `EM`: Employee and Manager
+
+### Responses
+
+#### Success Response
+- **Code:** 200 OK
+- **Content:** User's access level
+
+#### Error Responses
+- **Code:** 404 Bad Request
+  - Returned when no token is provided
+- **Code:** 500 Internal Server Error
+  - Returned when there's an issue verifying the user's access level
+
+### Example Request
+```
+GET /get-scope?token=<google_oauth_jwt_token>
+```
+
+### Example Success Response
+```json
+"E"
+```
+
+## Dependencies
+- Flask
+- PyJWT
+- Database connection
