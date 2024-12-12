@@ -1,4 +1,4 @@
-### Directory is app/Cashier/components
+### Directory is client/app/Cashier/components
 ---
 ## Documentation for `Menu` Component
 
