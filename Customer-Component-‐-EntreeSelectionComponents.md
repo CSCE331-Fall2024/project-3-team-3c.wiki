@@ -106,5 +106,5 @@ This component is typically used within a parent component that handles overall 
 
 ---
 
-This documentation provides an overview of the `EntreeOptions` component's purpose, state management, functions, and usage. If you need any further details or adjustments, feel free to ask!
+This documentation provides an overview of the `EntreeSelectionComponents` component's purpose, state management, functions, and usage. If you need any further details or adjustments, feel free to ask!
 
