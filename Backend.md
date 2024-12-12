@@ -554,8 +554,6 @@ The Menu Item Prices module provides RESTful API endpoints for managing and retr
 - Comprehensive error catching for database operations
 - Detailed error messages returned as JSON
 - Logging of errors to console
-
-- Consider adding authentication and authorization
 -----
 ## Order Items Module
 
