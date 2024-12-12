@@ -1,4 +1,4 @@
-### Directory is app/Cashier/page.tsx
+### Directory is client/app/Cashier/page.tsx
 ---
 ## `Cashier Page` Component
 
