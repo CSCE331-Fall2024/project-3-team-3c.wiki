@@ -1,4 +1,4 @@
-### Directory is app/Customer/Cart
+### Directory is client/app/Customer/Cart
 ---
 
 ## `Cart Page` Component
